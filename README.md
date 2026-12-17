@@ -1,108 +1,110 @@
-# CipherZone
-### منصة تطبيقية للتشفير المتماثل وغير المتماثل
+CipherZone
 
-## 1. نبذة عن المشروع
+An Application for Symmetric and Asymmetric Encryption
 
-CipherZone هو مشروع ويب تعليمي يهدف إلى توضيح آلية عمل التشفير المتماثل والتشفير غير المتماثل من خلال تطبيق عملي يتيح للمستخدم تجربة عمليات التشفير وفك التشفير، والتعرّف على الفرق بين الطريقتين.
+1. Project Overview
 
-يجمع المشروع بين الجانب النظري والتطبيقي لمفاهيم التشفير، ويساعد على فهم كيفية حماية البيانات باستخدام خوارزميات التشفير الحديثة.
+CipherZone is an educational web project that aims to explain how symmetric and asymmetric encryption work through a practical application that allows users to experiment with encryption and decryption operations and understand the difference between the two methods.
 
-## 2. أهداف المشروع
+The project combines the theoretical and practical aspects of encryption concepts and helps users understand how to protect data using modern encryption algorithms.
 
-- توضيح مفهوم التشفير المتماثل وغير المتماثل.
-- تطبيق خوارزمية AES عمليًا.
-- تطبيق خوارزمية RSA عمليًا.
-- توضيح مفهوم التشفير الهجين.
-- إتاحة تجربة تشفير النصوص وفك تشفيرها من خلال واجهة ويب.
+2. Project Objectives
 
-## 3. التقنيات المستخدمة
+- Explain the concepts of symmetric and asymmetric encryption.
+- Practically implement the AES algorithm.
+- Practically implement the RSA algorithm.
+- Explain the concept of hybrid encryption.
+- Allow users to experiment with text encryption and decryption through a web interface.
 
-- **HTML:** بناء هيكل صفحات الموقع.
-- **CSS:** تنسيق الواجهة وتصميمها.
-- **JavaScript:** تنفيذ التفاعلات وإرسال الطلبات إلى الخادم.
-- **PHP:** معالجة عمليات التشفير وفك التشفير.
-- **OpenSSL:** توفير وظائف التشفير وإدارة المفاتيح.
+3. Technologies Used
 
-## 4. خوارزميات التشفير المستخدمة
+- HTML: Building the structure of the website pages.
+- CSS: Styling and designing the interface.
+- JavaScript: Handling interactions and sending requests to the server.
+- PHP: Processing encryption and decryption operations.
+- OpenSSL: Providing encryption functions and key management.
 
-### أولًا: AES-256-GCM
+4. Encryption Algorithms Used
 
-يستخدم المشروع خوارزمية AES بالتشفير المتماثل، حيث تُستخدم نفس المفتاح لتشفير البيانات وفك تشفيرها.
+First: AES-256-GCM
 
-تم اعتماد:
-- حجم مفتاح 256 بت.
-- نمط التشغيل GCM.
-- توليد Salt وIV عشوائيين.
-- اشتقاق المفتاح باستخدام PBKDF2.
+The project uses the AES algorithm for symmetric encryption, where the same key is used to encrypt and decrypt data.
 
-يوفر نمط GCM التشفير والتحقق من سلامة البيانات من خلال Authentication Tag.
+The implementation uses:
 
-### ثانيًا: RSA-2048
+- A 256-bit key size.
+- GCM mode of operation.
+- Randomly generated Salt and IV.
+- Key derivation using PBKDF2.
 
-يستخدم المشروع خوارزمية RSA بالتشفير غير المتماثل، والتي تعتمد على زوج من المفاتيح:
-- المفتاح العام (Public Key).
-- المفتاح الخاص (Private Key).
+GCM mode provides encryption and data integrity verification through an Authentication Tag.
 
-تم استخدام RSA بحجم 2048 بت مع نمط OAEP.
+Second: RSA-2048
 
-### ثالثًا: التشفير الهجين (Hybrid Encryption)
+The project uses the RSA algorithm for asymmetric encryption, which relies on a pair of keys:
 
-يدعم المشروع التشفير الهجين، الذي يجمع بين AES وRSA.
+- Public Key.
+- Private Key.
 
-تُشفّر البيانات باستخدام AES، ثم يُحمى مفتاح AES باستخدام المفتاح العام لـ RSA.
+RSA is implemented with a 2048-bit key size and OAEP padding.
 
-تُستخدم هذه الطريقة للاستفادة من سرعة التشفير المتماثل وإمكانية تبادل المفاتيح بطريقة التشفير غير المتماثل.
+Third: Hybrid Encryption
 
-## 5. مميزات المشروع
+The project supports hybrid encryption, which combines AES and RSA.
 
-- واجهة عربية تدعم اتجاه الكتابة من اليمين إلى اليسار.
-- تجربة عمليات التشفير وفك التشفير.
-- توليد مفاتيح RSA.
-- استخدام AES-256-GCM.
-- استخدام RSA-2048 OAEP.
-- دعم التشفير الهجين.
-- التحقق من صحة البيانات المشفرة عند فك التشفير باستخدام GCM.
+Data is encrypted using AES, and then the AES key is protected using the RSA public key.
 
-## 6. بنية ملفات المشروع
+This method combines the speed of symmetric encryption with the key exchange capabilities of asymmetric encryption.
 
-| الملف | الوظيفة |
-|---|---|
-| `index.php` | الصفحة الرئيسية وواجهة المشروع. |
-| `aes.php` | وظائف التشفير المتماثل باستخدام AES. |
-| `rsa.php` | وظائف التشفير غير المتماثل والهجين باستخدام RSA. |
-| `inc.php` | الدوال المشتركة والإعدادات المساعدة. |
-| `style.css` | تنسيق وتصميم واجهة الموقع. |
-| `script.js` | معالجة تفاعلات الواجهة وإرسال الطلبات إلى الخادم. |
-| `README.md` | توثيق المشروع وشرح طريقة تشغيله. |
+5. Project Features
 
-## 7. متطلبات التشغيل
+- Arabic interface supporting Right-to-Left (RTL) text direction.
+- Encryption and decryption operations.
+- RSA key generation.
+- AES-256-GCM encryption.
+- RSA-2048 OAEP encryption.
+- Hybrid encryption support.
+- Verification of encrypted data integrity during decryption using GCM.
 
-لتشغيل المشروع محليًا تحتاج إلى:
+6. Project File Structure
 
-- نظام تشغيل Windows أو أي نظام يدعم PHP.
-- برنامج XAMPP.
-- إصدار PHP يدعم OpenSSL.
-- تفعيل امتداد OpenSSL في PHP.
+File| Description
+index.php| The main page and user interface.
+aes.php| Symmetric encryption functions using AES.
+rsa.php| Asymmetric and hybrid encryption functions using RSA.
+inc.php| Shared functions and helper settings.
+style.css| Interface styling and design.
+script.js| Handling interface interactions and sending requests to the server.
+README.md| Project documentation and setup instructions.
 
-## 8. طريقة تشغيل المشروع
+7. System Requirements
 
-1. تثبيت برنامج XAMPP وتشغيل Apache.
-2. نسخ مجلد المشروع إلى مجلد `htdocs` داخل مسار تثبيت XAMPP.
-3. التأكد من تفعيل OpenSSL في إعدادات PHP.
-4. فتح المتصفح.
-5. إدخال العنوان التالي:
+To run the project locally, you need:
 
-`http://localhost/CipherZone_New/`
+- Windows or any operating system that supports PHP.
+- XAMPP.
+- A PHP version that supports OpenSSL.
+- The OpenSSL extension enabled in PHP.
 
-6. ستظهر الواجهة الرئيسية للمشروع، ويمكن البدء بتجربة عمليات التشفير وفك التشفير.
+8. How to Run the Project
 
-## 9. الخلاصة
+1. Install XAMPP and start Apache.
+2. Copy the project folder into the "htdocs" directory inside the XAMPP installation path.
+3. Make sure OpenSSL is enabled in the PHP configuration.
+4. Open the browser.
+5. Enter the following address:
 
-يمثل CipherZone تطبيقًا عمليًا لمفاهيم التشفير المتماثل وغير المتماثل، ويوضح كيفية استخدام AES وRSA والتشفير الهجين في حماية البيانات، من خلال الجمع بين المفاهيم النظرية والتطبيق العملي ضمن بيئة ويب تفاعلية.
+"http://localhost/CipherZone_New/"
+
+6. The main project interface will appear, and you can start experimenting with encryption and decryption operations.
+
+9. Conclusion
+
+CipherZone is a practical application of symmetric and asymmetric encryption concepts. It demonstrates how AES, RSA, and hybrid encryption can be used to protect data by combining theoretical concepts with practical implementation in an interactive web environment.
 
 ---
 
-**اسم المشروع:** CipherZone  
-**الموضوع :** التشفير المتماثل وغير المتماثل  
-**لغة البرمجة الأساسية:** PHP  
-**إعداد:** مريم السلمان
+Project Name: CipherZone
+Topic: Symmetric and Asymmetric Encryption
+Main Programming Language: PHP
+Prepared by: Mariam Al Salman
